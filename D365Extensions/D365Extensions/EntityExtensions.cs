@@ -230,6 +230,8 @@ namespace Microsoft.Xrm.Sdk
         /// <returns></returns>
         public static EntityReference<T> ToEntityReference<T>(this Entity entity) where T : Entity
         {
+            CheckParam.CheckEntityType<T>(entity.LogicalName);
+
             var reference = new EntityReference<T>()
             {
                 Id = entity.Id,

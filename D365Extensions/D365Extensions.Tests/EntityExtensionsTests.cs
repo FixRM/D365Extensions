@@ -1146,6 +1146,25 @@ namespace D365Extensions.Tests
         }
 
         [TestMethod()]
+        public void ToEntityReferenceTInvalidTTest()
+        {
+            //Setup
+            var entity = new Entity()
+            {
+                Id = Guid.NewGuid(),
+                LogicalName = "Contact",
+            };
+
+            var expectedError = string.Format(CheckParam.InvalidEntityTypeMessage, entity.LogicalName, LogicalName.GetName<Account>());
+
+            //Act
+             var error = Assert.ThrowsException<ArgumentException>(()=> entity.ToEntityReference<Account>());
+
+            //Assert
+            Assert.AreEqual(expectedError, error.Message);
+        }
+
+        [TestMethod()]
         public void ToEntitySmartTest()
         {
             // cheat sheet

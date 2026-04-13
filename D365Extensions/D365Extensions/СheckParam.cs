@@ -65,5 +65,17 @@ namespace D365Extensions
         {
             throw new ArgumentException(string.Format(InvalidRelationshipExpressionMessage, expression), name);
         }
+
+        internal const string InvalidEntityTypeMessage = "Entity logical name missmatch. Logical name is `{0}` but <T> is `{1}`";
+
+        internal static void CheckEntityType<T>(string logicalName) where T : Entity
+        {
+            if (logicalName is null) return;
+
+            string logicalNameOfT = LogicalName.GetName<T>();
+
+            if (logicalName != logicalNameOfT)
+                throw new ArgumentException(string.Format(InvalidEntityTypeMessage, logicalName, logicalNameOfT));
+        }
     }
 }
