@@ -12,7 +12,7 @@ namespace Microsoft.Xrm.Sdk;
 public static class RelatedEntityCollectionExtensions
 {
     /// <summary>
-    /// Get collection of related entities. Don`t use it with EB classes, use code generated relationship properties insted.
+    /// Get collection of related entities. Don`t use it with EB classes, use code generated relationship properties instead.
     /// </summary>
     /// <param name="relationshipSchemaName">Relationship name</param>
     /// <param name="primaryEntityRole">Must be specified for self-referenced relationships. 'Referencing' for N:1 
@@ -36,7 +36,7 @@ public static class RelatedEntityCollectionExtensions
     }
 
     /// <summary>
-    /// Add entity to related entity collection. If collection is not found, it will be created. Don`t use it with EB classes, use code generated relationship properties insted.
+    /// Add entity to related entity collection. If collection is not found, it will be created. Don`t use it with EB classes, use code generated relationship properties instead.
     /// </summary>
     /// <param name="relationship">Schema name of relationship with current entity</param>
     /// <param name="entity">Entity to add.</param>
@@ -48,7 +48,7 @@ public static class RelatedEntityCollectionExtensions
     }
 
     /// <summary>
-    /// Add entity to related entity collection. If collection is not found, it will be created. Don`t use it with EB classes, use code generated relationship properties insted.
+    /// Add entity to related entity collection. If collection is not found, it will be created. Don`t use it with EB classes, use code generated relationship properties instead.
     /// </summary>
     /// <param name="relationship">Relationship with current entity</param>
     /// <param name="entity">Entity to add.</param>
@@ -63,7 +63,7 @@ public static class RelatedEntityCollectionExtensions
     }
 
     /// <summary>
-    /// Add entities to related entity collection. If collection is not found, it will be created. Don`t use it with EB classes, use code generated relationship properties insted.
+    /// Add entities to related entity collection. If collection is not found, it will be created. Don`t use it with EB classes, use code generated relationship properties instead.
     /// </summary>
     /// <param name="relationship">Schema name of relationship with current entity</param>
     /// <param name="entity">Entities to add.</param>
@@ -75,7 +75,7 @@ public static class RelatedEntityCollectionExtensions
     }
 
     /// <summary>
-    /// Add entities to related entity collection. If collection is not found, it will be created. Don`t use it with EB classes, use code generated relationship properties insted.
+    /// Add entities to related entity collection. If collection is not found, it will be created. Don`t use it with EB classes, use code generated relationship properties instead.
     /// </summary>
     /// <param name="relationship">Relationship with current entity</param>
     /// <param name="entity">Entities to add.</param>
