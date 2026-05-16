@@ -3963,6 +3963,1831 @@ namespace D365Extensions.Tests.Entities
     }
 
     /// <summary>
+    /// Действие, передаваемое с помощью протоколов электронной почты.
+    /// </summary>
+    [System.Runtime.Serialization.DataContractAttribute()]
+    [Microsoft.Xrm.Sdk.Client.EntityLogicalNameAttribute("email")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("CrmSvcUtil", "9.1.0.41")]
+    public partial class Email : Microsoft.Xrm.Sdk.Entity, System.ComponentModel.INotifyPropertyChanging, System.ComponentModel.INotifyPropertyChanged
+    {
+
+        /// <summary>
+        /// Default Constructor.
+        /// </summary>
+        public Email() :
+                base(EntityLogicalName)
+        {
+        }
+
+        public const string EntityLogicalName = "email";
+
+        public const int EntityTypeCode = 4202;
+
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+
+        public event System.ComponentModel.PropertyChangingEventHandler PropertyChanging;
+
+        private void OnPropertyChanged(string propertyName)
+        {
+            if ((this.PropertyChanged != null))
+            {
+                this.PropertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+
+        private void OnPropertyChanging(string propertyName)
+        {
+            if ((this.PropertyChanging != null))
+            {
+                this.PropertyChanging(this, new System.ComponentModel.PropertyChangingEventArgs(propertyName));
+            }
+        }
+
+        /// <summary>
+        /// Только для внутреннего использования.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("activityadditionalparams")]
+        public string ActivityAdditionalParams
+        {
+            get
+            {
+                return this.GetAttributeValue<string>("activityadditionalparams");
+            }
+            set
+            {
+                this.OnPropertyChanging("ActivityAdditionalParams");
+                this.SetAttributeValue("activityadditionalparams", value);
+                this.OnPropertyChanged("ActivityAdditionalParams");
+            }
+        }
+
+        /// <summary>
+        /// Уникальный идентификатор действий электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("activityid")]
+        public System.Nullable<System.Guid> ActivityId
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.Guid>>("activityid");
+            }
+            set
+            {
+                this.OnPropertyChanging("ActivityId");
+                this.SetAttributeValue("activityid", value);
+                if (value.HasValue)
+                {
+                    base.Id = value.Value;
+                }
+                else
+                {
+                    base.Id = System.Guid.Empty;
+                }
+                this.OnPropertyChanged("ActivityId");
+            }
+        }
+
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("activityid")]
+        public override System.Guid Id
+        {
+            get
+            {
+                return base.Id;
+            }
+            set
+            {
+                this.ActivityId = value;
+            }
+        }
+
+        /// <summary>
+        /// Отображает тип действия.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("activitytypecode")]
+        public string ActivityTypeCode
+        {
+            get
+            {
+                return this.GetAttributeValue<string>("activitytypecode");
+            }
+            set
+            {
+                this.OnPropertyChanging("ActivityTypeCode");
+                this.SetAttributeValue("activitytypecode", value);
+                this.OnPropertyChanged("ActivityTypeCode");
+            }
+        }
+
+        /// <summary>
+        /// Введите число минут, затраченных на написание и отправку сообщение электронной почты. Эта длительность используется в отчетах.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("actualdurationminutes")]
+        public System.Nullable<int> ActualDurationMinutes
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<int>>("actualdurationminutes");
+            }
+            set
+            {
+                this.OnPropertyChanging("ActualDurationMinutes");
+                this.SetAttributeValue("actualdurationminutes", value);
+                this.OnPropertyChanged("ActualDurationMinutes");
+            }
+        }
+
+        /// <summary>
+        /// Введите фактические дату и время завершения сообщения электронной почты. По умолчанию отображаются дата и время завершения или отмены действия, но их можно изменить, чтобы записать фактическое время, затраченное на написание и отправку сообщения электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("actualend")]
+        public System.Nullable<System.DateTime> ActualEnd
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.DateTime>>("actualend");
+            }
+            set
+            {
+                this.OnPropertyChanging("ActualEnd");
+                this.SetAttributeValue("actualend", value);
+                this.OnPropertyChanged("ActualEnd");
+            }
+        }
+
+        /// <summary>
+        /// Введите фактические дату и время, в которое началось создание сообщения электронной почты. По умолчанию отображаются дата и время создания действия, но их можно изменить, чтобы записать фактическое время, затраченное на написание и отправку сообщения электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("actualstart")]
+        public System.Nullable<System.DateTime> ActualStart
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.DateTime>>("actualstart");
+            }
+            set
+            {
+                this.OnPropertyChanging("ActualStart");
+                this.SetAttributeValue("actualstart", value);
+                this.OnPropertyChanged("ActualStart");
+            }
+        }
+
+        /// <summary>
+        /// Показывает количество вложений в сообщении электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("attachmentcount")]
+        public System.Nullable<int> AttachmentCount
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<int>>("attachmentcount");
+            }
+        }
+
+        /// <summary>
+        /// Показывает, сколько раз просмотрели вложение электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("attachmentopencount")]
+        public System.Nullable<int> AttachmentOpenCount
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<int>>("attachmentopencount");
+            }
+            set
+            {
+                this.OnPropertyChanging("AttachmentOpenCount");
+                this.SetAttributeValue("attachmentopencount", value);
+                this.OnPropertyChanged("AttachmentOpenCount");
+            }
+        }
+
+        /// <summary>
+        /// Хэш основания индекса разговора.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("baseconversationindexhash")]
+        public System.Nullable<int> BaseConversationIndexHash
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<int>>("baseconversationindexhash");
+            }
+            set
+            {
+                this.OnPropertyChanging("BaseConversationIndexHash");
+                this.SetAttributeValue("baseconversationindexhash", value);
+                this.OnPropertyChanged("BaseConversationIndexHash");
+            }
+        }
+
+        /// <summary>
+        /// Введите получателей, входящих в список рассылки сообщения электронной почты, но не видимых другим получателям.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("bcc")]
+        public System.Collections.Generic.IEnumerable<D365Extensions.Tests.Entities.ActivityParty> Bcc
+        {
+            get
+            {
+                Microsoft.Xrm.Sdk.EntityCollection collection = this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityCollection>("bcc");
+                if (((collection != null)
+                            && (collection.Entities != null)))
+                {
+                    return System.Linq.Enumerable.Cast<D365Extensions.Tests.Entities.ActivityParty>(collection.Entities);
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                this.OnPropertyChanging("Bcc");
+                if ((value == null))
+                {
+                    this.SetAttributeValue("bcc", value);
+                }
+                else
+                {
+                    this.SetAttributeValue("bcc", new Microsoft.Xrm.Sdk.EntityCollection(new System.Collections.Generic.List<Microsoft.Xrm.Sdk.Entity>(value)));
+                }
+                this.OnPropertyChanged("Bcc");
+            }
+        }
+
+        /// <summary>
+        /// Введите категорию, определяющую тип сообщения электронной почты, например установка контакта с интересом, письмо клиенту после сделки или уведомление об обслуживании, чтобы связать это сообщение электронной почты с бизнес-группой или бизнес-функцией.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("category")]
+        public string Category
+        {
+            get
+            {
+                return this.GetAttributeValue<string>("category");
+            }
+            set
+            {
+                this.OnPropertyChanging("Category");
+                this.SetAttributeValue("category", value);
+                this.OnPropertyChanged("Category");
+            }
+        }
+
+        /// <summary>
+        /// Введите получателей, которым следует направить копию сообщения электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("cc")]
+        public System.Collections.Generic.IEnumerable<D365Extensions.Tests.Entities.ActivityParty> Cc
+        {
+            get
+            {
+                Microsoft.Xrm.Sdk.EntityCollection collection = this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityCollection>("cc");
+                if (((collection != null)
+                            && (collection.Entities != null)))
+                {
+                    return System.Linq.Enumerable.Cast<D365Extensions.Tests.Entities.ActivityParty>(collection.Entities);
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                this.OnPropertyChanging("Cc");
+                if ((value == null))
+                {
+                    this.SetAttributeValue("cc", value);
+                }
+                else
+                {
+                    this.SetAttributeValue("cc", new Microsoft.Xrm.Sdk.EntityCollection(new System.Collections.Generic.List<Microsoft.Xrm.Sdk.Entity>(value)));
+                }
+                this.OnPropertyChanged("Cc");
+            }
+        }
+
+        /// <summary>
+        /// Указывает, применяется ли сжатие текста.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("compressed")]
+        public System.Nullable<bool> Compressed
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<bool>>("compressed");
+            }
+            set
+            {
+                this.OnPropertyChanging("Compressed");
+                this.SetAttributeValue("compressed", value);
+                this.OnPropertyChanged("Compressed");
+            }
+        }
+
+        /// <summary>
+        /// Идентификатор всех ответов по электронной почте для этого разговора.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("conversationindex")]
+        public string ConversationIndex
+        {
+            get
+            {
+                return this.GetAttributeValue<string>("conversationindex");
+            }
+        }
+
+        /// <summary>
+        /// Идентификатор отслеживания взаимодействия.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("conversationtrackingid")]
+        public System.Nullable<System.Guid> ConversationTrackingId
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.Guid>>("conversationtrackingid");
+            }
+            set
+            {
+                this.OnPropertyChanging("ConversationTrackingId");
+                this.SetAttributeValue("conversationtrackingid", value);
+                this.OnPropertyChanged("ConversationTrackingId");
+            }
+        }
+
+        /// <summary>
+        /// Correlated Activity Id
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("correlatedactivityid")]
+        public Microsoft.Xrm.Sdk.EntityReference CorrelatedActivityId
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("correlatedactivityid");
+            }
+            set
+            {
+                this.OnPropertyChanging("CorrelatedActivityId");
+                this.SetAttributeValue("correlatedactivityid", value);
+                this.OnPropertyChanged("CorrelatedActivityId");
+            }
+        }
+
+        /// <summary>
+        /// Показывает, как сообщение электронной почты сопоставляется с существующим сообщением в Microsoft Dynamics 365. Только для использования внутри системы.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("correlationmethod")]
+        public Microsoft.Xrm.Sdk.OptionSetValue CorrelationMethod
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.OptionSetValue>("correlationmethod");
+            }
+        }
+
+        /// <summary>
+        /// Показывает, кто создал запись.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("createdby")]
+        public Microsoft.Xrm.Sdk.EntityReference CreatedBy
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("createdby");
+            }
+        }
+
+        /// <summary>
+        /// Показывает дату и время, в которые была создана запись. Дата и время отображаются для часового пояса, выбранного в параметрах Microsoft Dynamics 365.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("createdon")]
+        public System.Nullable<System.DateTime> CreatedOn
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.DateTime>>("createdon");
+            }
+        }
+
+        /// <summary>
+        /// Показывает, кто создал запись от имени другого пользователя.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("createdonbehalfby")]
+        public Microsoft.Xrm.Sdk.EntityReference CreatedOnBehalfBy
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("createdonbehalfby");
+            }
+        }
+
+        /// <summary>
+        /// Введите ожидаемые дату и время, когда сообщение электронной почты будет отправлено.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("delayedemailsendtime")]
+        public System.Nullable<System.DateTime> DelayedEmailSendTime
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.DateTime>>("delayedemailsendtime");
+            }
+            set
+            {
+                this.OnPropertyChanging("DelayedEmailSendTime");
+                this.SetAttributeValue("delayedemailsendtime", value);
+                this.OnPropertyChanged("DelayedEmailSendTime");
+            }
+        }
+
+        /// <summary>
+        /// Отображает число попыток отправки сообщения электронной почты. Это число может указывать на проблемы, связанные с доставкой электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("deliveryattempts")]
+        public System.Nullable<int> DeliveryAttempts
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<int>>("deliveryattempts");
+            }
+            set
+            {
+                this.OnPropertyChanging("DeliveryAttempts");
+                this.SetAttributeValue("deliveryattempts", value);
+                this.OnPropertyChanged("DeliveryAttempts");
+            }
+        }
+
+        /// <summary>
+        /// Выберите приоритет доставки сообщения на сервер электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("deliveryprioritycode")]
+        public Microsoft.Xrm.Sdk.OptionSetValue DeliveryPriorityCode
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.OptionSetValue>("deliveryprioritycode");
+            }
+            set
+            {
+                this.OnPropertyChanging("DeliveryPriorityCode");
+                this.SetAttributeValue("deliveryprioritycode", value);
+                this.OnPropertyChanged("DeliveryPriorityCode");
+            }
+        }
+
+        /// <summary>
+        /// Укажите, должен ли отправитель получить подтверждение о доставке сообщения электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("deliveryreceiptrequested")]
+        public System.Nullable<bool> DeliveryReceiptRequested
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<bool>>("deliveryreceiptrequested");
+            }
+            set
+            {
+                this.OnPropertyChanging("DeliveryReceiptRequested");
+                this.SetAttributeValue("deliveryreceiptrequested", value);
+                this.OnPropertyChanged("DeliveryReceiptRequested");
+            }
+        }
+
+        /// <summary>
+        /// Введите приветствие и текст сообщения электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("description")]
+        public string Description
+        {
+            get
+            {
+                return this.GetAttributeValue<string>("description");
+            }
+            set
+            {
+                this.OnPropertyChanging("Description");
+                this.SetAttributeValue("description", value);
+                this.OnPropertyChanged("Description");
+            }
+        }
+
+        /// <summary>
+        /// Выберите направление сообщения электронной почты (входящее или исходящее).
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("directioncode")]
+        public System.Nullable<bool> DirectionCode
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<bool>>("directioncode");
+            }
+            set
+            {
+                this.OnPropertyChanging("DirectionCode");
+                this.SetAttributeValue("directioncode", value);
+                this.OnPropertyChanged("DirectionCode");
+            }
+        }
+
+        /// <summary>
+        /// Показывает дату и время, в которые истекает напоминание по электронной почте.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("emailreminderexpirytime")]
+        public System.Nullable<System.DateTime> EmailReminderExpiryTime
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.DateTime>>("emailreminderexpirytime");
+            }
+            set
+            {
+                this.OnPropertyChanging("EmailReminderExpiryTime");
+                this.SetAttributeValue("emailreminderexpirytime", value);
+                this.OnPropertyChanged("EmailReminderExpiryTime");
+            }
+        }
+
+        /// <summary>
+        /// Показывает состояние напоминания электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("emailreminderstatus")]
+        public Microsoft.Xrm.Sdk.OptionSetValue EmailReminderStatus
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.OptionSetValue>("emailreminderstatus");
+            }
+        }
+
+        /// <summary>
+        /// Только для внутреннего использования.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("emailremindertext")]
+        public string EmailReminderText
+        {
+            get
+            {
+                return this.GetAttributeValue<string>("emailremindertext");
+            }
+            set
+            {
+                this.OnPropertyChanging("EmailReminderText");
+                this.SetAttributeValue("emailremindertext", value);
+                this.OnPropertyChanged("EmailReminderText");
+            }
+        }
+
+        /// <summary>
+        /// Показывает тип напоминания электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("emailremindertype")]
+        public Microsoft.Xrm.Sdk.OptionSetValue EmailReminderType
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.OptionSetValue>("emailremindertype");
+            }
+            set
+            {
+                this.OnPropertyChanging("EmailReminderType");
+                this.SetAttributeValue("emailremindertype", value);
+                this.OnPropertyChanged("EmailReminderType");
+            }
+        }
+
+        /// <summary>
+        /// Показывает отправителя сообщения электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("emailsender")]
+        public Microsoft.Xrm.Sdk.EntityReference EmailSender
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("emailsender");
+            }
+        }
+
+        /// <summary>
+        /// Идентификатор отслеживания электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("emailtrackingid")]
+        public System.Nullable<System.Guid> EmailTrackingId
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.Guid>>("emailtrackingid");
+            }
+            set
+            {
+                this.OnPropertyChanging("EmailTrackingId");
+                this.SetAttributeValue("emailtrackingid", value);
+                this.OnPropertyChanged("EmailTrackingId");
+            }
+        }
+
+        /// <summary>
+        /// Показывает обменный курс валюты записи. Этот валютный курс используется для преобразования всех денежных полей в записи из локальной валюты в валюту системы по умолчанию.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("exchangerate")]
+        public System.Nullable<decimal> ExchangeRate
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<decimal>>("exchangerate");
+            }
+            set
+            {
+                this.OnPropertyChanging("ExchangeRate");
+                this.SetAttributeValue("exchangerate", value);
+                this.OnPropertyChanged("ExchangeRate");
+            }
+        }
+
+        /// <summary>
+        /// Укажите, разрешает ли сообщение электронной почты действия отслеживания получателя, отправляемые из Microsoft Dynamics 365. Это состояние, отражающее пользовательское предпочтение, и оно может переопределяться состоянием, определяемым системой.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("followemailuserpreference")]
+        public System.Nullable<bool> FollowEmailUserPreference
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<bool>>("followemailuserpreference");
+            }
+            set
+            {
+                this.OnPropertyChanging("FollowEmailUserPreference");
+                this.SetAttributeValue("followemailuserpreference", value);
+                this.OnPropertyChanged("FollowEmailUserPreference");
+            }
+        }
+
+        /// <summary>
+        /// Введите отправителя сообщения электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("from")]
+        public System.Collections.Generic.IEnumerable<D365Extensions.Tests.Entities.ActivityParty> From
+        {
+            get
+            {
+                Microsoft.Xrm.Sdk.EntityCollection collection = this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityCollection>("from");
+                if (((collection != null)
+                            && (collection.Entities != null)))
+                {
+                    return System.Linq.Enumerable.Cast<D365Extensions.Tests.Entities.ActivityParty>(collection.Entities);
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                this.OnPropertyChanging("From");
+                if ((value == null))
+                {
+                    this.SetAttributeValue("from", value);
+                }
+                else
+                {
+                    this.SetAttributeValue("from", new Microsoft.Xrm.Sdk.EntityCollection(new System.Collections.Generic.List<Microsoft.Xrm.Sdk.Entity>(value)));
+                }
+                this.OnPropertyChanged("From");
+            }
+        }
+
+        /// <summary>
+        /// Уникальный идентификатор импорта или переноса данных, создавшего эту запись.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("importsequencenumber")]
+        public System.Nullable<int> ImportSequenceNumber
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<int>>("importsequencenumber");
+            }
+            set
+            {
+                this.OnPropertyChanging("ImportSequenceNumber");
+                this.SetAttributeValue("importsequencenumber", value);
+                this.OnPropertyChanged("ImportSequenceNumber");
+            }
+        }
+
+        /// <summary>
+        /// Введите идентификатор сообщения электронной почты, ответом на которое является это действие электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("inreplyto")]
+        public string InReplyTo
+        {
+            get
+            {
+                return this.GetAttributeValue<string>("inreplyto");
+            }
+        }
+
+        /// <summary>
+        /// Сведения о том, был ли выставлен счет по действию электронной почты как часть разрешения обращения.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("isbilled")]
+        public System.Nullable<bool> IsBilled
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<bool>>("isbilled");
+            }
+            set
+            {
+                this.OnPropertyChanging("IsBilled");
+                this.SetAttributeValue("isbilled", value);
+                this.OnPropertyChanged("IsBilled");
+            }
+        }
+
+        /// <summary>
+        /// Только для внутреннего использования. Показывает, отслеживается ли соответствующее сообщение. Это вычисляемое состояние, которое переопределяет параметры отслеживания электронной почты, заданные пользователем.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("isemailfollowed")]
+        public System.Nullable<bool> IsEmailFollowed
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<bool>>("isemailfollowed");
+            }
+        }
+
+        /// <summary>
+        /// Только для внутреннего использования. Показывает, установлено ли это напоминание электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("isemailreminderset")]
+        public System.Nullable<bool> IsEmailReminderSet
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<bool>>("isemailreminderset");
+            }
+        }
+
+        /// <summary>
+        /// Сведения о том, является ли действие обычным действием или событием.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("isregularactivity")]
+        public System.Nullable<bool> IsRegularActivity
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<bool>>("isregularactivity");
+            }
+            set
+            {
+                this.OnPropertyChanging("IsRegularActivity");
+                this.SetAttributeValue("isregularactivity", value);
+                this.OnPropertyChanged("IsRegularActivity");
+            }
+        }
+
+        /// <summary>
+        /// Только для внутреннего использования.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("isunsafe")]
+        public System.Nullable<int> IsUnsafe
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<int>>("isunsafe");
+            }
+        }
+
+        /// <summary>
+        /// Сведения о том, было ли сообщение электронной почты создано правилом бизнес-процесса.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("isworkflowcreated")]
+        public System.Nullable<bool> IsWorkflowCreated
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<bool>>("isworkflowcreated");
+            }
+            set
+            {
+                this.OnPropertyChanging("IsWorkflowCreated");
+                this.SetAttributeValue("isworkflowcreated", value);
+                this.OnPropertyChanged("IsWorkflowCreated");
+            }
+        }
+
+        /// <summary>
+        /// Содержит метку даты и времени последней приостановки.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("lastonholdtime")]
+        public System.Nullable<System.DateTime> LastOnHoldTime
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.DateTime>>("lastonholdtime");
+            }
+            set
+            {
+                this.OnPropertyChanging("LastOnHoldTime");
+                this.SetAttributeValue("lastonholdtime", value);
+                this.OnPropertyChanged("LastOnHoldTime");
+            }
+        }
+
+        /// <summary>
+        /// Показывает дату и время последнего открытия сообщения электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("lastopenedtime")]
+        public System.Nullable<System.DateTime> LastOpenedTime
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.DateTime>>("lastopenedtime");
+            }
+            set
+            {
+                this.OnPropertyChanging("LastOpenedTime");
+                this.SetAttributeValue("lastopenedtime", value);
+                this.OnPropertyChanged("LastOpenedTime");
+            }
+        }
+
+        /// <summary>
+        /// Показывает, сколько раз щелкнули ссылку в сообщении электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("linksclickedcount")]
+        public System.Nullable<int> LinksClickedCount
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<int>>("linksclickedcount");
+            }
+            set
+            {
+                this.OnPropertyChanging("LinksClickedCount");
+                this.SetAttributeValue("linksclickedcount", value);
+                this.OnPropertyChanged("LinksClickedCount");
+            }
+        }
+
+        /// <summary>
+        /// Уникальный идентификатор сообщения электронной почты. Используется только для принятых сообщений электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("messageid")]
+        public string MessageId
+        {
+            get
+            {
+                return this.GetAttributeValue<string>("messageid");
+            }
+            set
+            {
+                this.OnPropertyChanging("MessageId");
+                this.SetAttributeValue("messageid", value);
+                this.OnPropertyChanged("MessageId");
+            }
+        }
+
+        /// <summary>
+        /// Только для внутреннего использования.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("messageiddupcheck")]
+        [System.ObsoleteAttribute()]
+        public System.Nullable<System.Guid> MessageIdDupCheck
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.Guid>>("messageiddupcheck");
+            }
+            set
+            {
+                this.OnPropertyChanging("MessageIdDupCheck");
+                this.SetAttributeValue("messageiddupcheck", value);
+                this.OnPropertyChanged("MessageIdDupCheck");
+            }
+        }
+
+        /// <summary>
+        /// Данные типа MIME сообщения электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("mimetype")]
+        public string MimeType
+        {
+            get
+            {
+                return this.GetAttributeValue<string>("mimetype");
+            }
+            set
+            {
+                this.OnPropertyChanging("MimeType");
+                this.SetAttributeValue("mimetype", value);
+                this.OnPropertyChanged("MimeType");
+            }
+        }
+
+        /// <summary>
+        /// Показывает, кто последний обновил запись.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("modifiedby")]
+        public Microsoft.Xrm.Sdk.EntityReference ModifiedBy
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("modifiedby");
+            }
+        }
+
+        /// <summary>
+        /// Показывает дату и время последнего обновления записи. Дата и время отображаются для часового пояса, выбранного в параметрах Microsoft Dynamics 365.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("modifiedon")]
+        public System.Nullable<System.DateTime> ModifiedOn
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.DateTime>>("modifiedon");
+            }
+        }
+
+        /// <summary>
+        /// Показывает, кто последним обновил запись от имени другого пользователя.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("modifiedonbehalfby")]
+        public Microsoft.Xrm.Sdk.EntityReference ModifiedOnBehalfBy
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("modifiedonbehalfby");
+            }
+        }
+
+        /// <summary>
+        /// Выберите код уведомления, чтобы выявить связанные с получателями сообщения или со вложениями проблемы, такие как блокирование вложений в сообщение.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("notifications")]
+        public Microsoft.Xrm.Sdk.OptionSetValue Notifications
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.OptionSetValue>("notifications");
+            }
+            set
+            {
+                this.OnPropertyChanging("Notifications");
+                this.SetAttributeValue("notifications", value);
+                this.OnPropertyChanged("Notifications");
+            }
+        }
+
+        /// <summary>
+        /// Указывает длительность приостановки записи.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("onholdtime")]
+        public System.Nullable<int> OnHoldTime
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<int>>("onholdtime");
+            }
+            set
+            {
+                this.OnPropertyChanging("OnHoldTime");
+                this.SetAttributeValue("onholdtime", value);
+                this.OnPropertyChanged("OnHoldTime");
+            }
+        }
+
+        /// <summary>
+        /// Показывает, сколько раз открывали сообщение электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("opencount")]
+        public System.Nullable<int> OpenCount
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<int>>("opencount");
+            }
+            set
+            {
+                this.OnPropertyChanging("OpenCount");
+                this.SetAttributeValue("opencount", value);
+                this.OnPropertyChanged("OpenCount");
+            }
+        }
+
+        /// <summary>
+        /// Дата и время переноса записи.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("overriddencreatedon")]
+        public System.Nullable<System.DateTime> OverriddenCreatedOn
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.DateTime>>("overriddencreatedon");
+            }
+            set
+            {
+                this.OnPropertyChanging("OverriddenCreatedOn");
+                this.SetAttributeValue("overriddencreatedon", value);
+                this.OnPropertyChanged("OverriddenCreatedOn");
+            }
+        }
+
+        /// <summary>
+        /// Введите пользователя или рабочую группу, которым назначено управление записью. Это поле обновляется при каждом назначении записи другому пользователю.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("ownerid")]
+        public Microsoft.Xrm.Sdk.EntityReference OwnerId
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("ownerid");
+            }
+            set
+            {
+                this.OnPropertyChanging("OwnerId");
+                this.SetAttributeValue("ownerid", value);
+                this.OnPropertyChanged("OwnerId");
+            }
+        }
+
+        /// <summary>
+        /// Уникальный идентификатор бизнес-единицы, ответственной за действия электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("owningbusinessunit")]
+        public Microsoft.Xrm.Sdk.EntityReference OwningBusinessUnit
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("owningbusinessunit");
+            }
+        }
+
+        /// <summary>
+        /// Уникальный идентификатор рабочей группы, ответственной за действия электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("owningteam")]
+        public Microsoft.Xrm.Sdk.EntityReference OwningTeam
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("owningteam");
+            }
+        }
+
+        /// <summary>
+        /// Уникальный идентификатор пользователя, ответственного за действия электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("owninguser")]
+        public Microsoft.Xrm.Sdk.EntityReference OwningUser
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("owninguser");
+            }
+        }
+
+        /// <summary>
+        /// Выберите действие, с которым связано сообщение электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("parentactivityid")]
+        public Microsoft.Xrm.Sdk.EntityReference ParentActivityId
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("parentactivityid");
+            }
+            set
+            {
+                this.OnPropertyChanging("ParentActivityId");
+                this.SetAttributeValue("parentactivityid", value);
+                this.OnPropertyChanged("ParentActivityId");
+            }
+        }
+
+        /// <summary>
+        /// Только для внутреннего использования.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("postponeemailprocessinguntil")]
+        public System.Nullable<System.DateTime> PostponeEmailProcessingUntil
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.DateTime>>("postponeemailprocessinguntil");
+            }
+        }
+
+        /// <summary>
+        /// Выберите приоритет для быстрого обслуживания предпочитаемых клиентов и разрешения критически важных вопросов.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("prioritycode")]
+        public Microsoft.Xrm.Sdk.OptionSetValue PriorityCode
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.OptionSetValue>("prioritycode");
+            }
+            set
+            {
+                this.OnPropertyChanging("PriorityCode");
+                this.SetAttributeValue("prioritycode", value);
+                this.OnPropertyChanged("PriorityCode");
+            }
+        }
+
+        /// <summary>
+        /// Показывает идентификатор процесса.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("processid")]
+        public System.Nullable<System.Guid> ProcessId
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.Guid>>("processid");
+            }
+            set
+            {
+                this.OnPropertyChanging("ProcessId");
+                this.SetAttributeValue("processid", value);
+                this.OnPropertyChanged("ProcessId");
+            }
+        }
+
+        /// <summary>
+        /// Указывает, что запрошено уведомление о прочтении.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("readreceiptrequested")]
+        public System.Nullable<bool> ReadReceiptRequested
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<bool>>("readreceiptrequested");
+            }
+            set
+            {
+                this.OnPropertyChanging("ReadReceiptRequested");
+                this.SetAttributeValue("readreceiptrequested", value);
+                this.OnPropertyChanged("ReadReceiptRequested");
+            }
+        }
+
+        /// <summary>
+        /// Выберите запись, к которой относится сообщение электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("regardingobjectid")]
+        public Microsoft.Xrm.Sdk.EntityReference RegardingObjectId
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("regardingobjectid");
+            }
+            set
+            {
+                this.OnPropertyChanging("RegardingObjectId");
+                this.SetAttributeValue("regardingobjectid", value);
+                this.OnPropertyChanged("RegardingObjectId");
+            }
+        }
+
+        /// <summary>
+        /// Идентификатор карточки действия напоминания.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("reminderactioncardid")]
+        public System.Nullable<System.Guid> ReminderActionCardId
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.Guid>>("reminderactioncardid");
+            }
+            set
+            {
+                this.OnPropertyChanging("ReminderActionCardId");
+                this.SetAttributeValue("reminderactioncardid", value);
+                this.OnPropertyChanged("ReminderActionCardId");
+            }
+        }
+
+        /// <summary>
+        /// Показывает количество ответов, полученных на сообщение электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("replycount")]
+        public System.Nullable<int> ReplyCount
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<int>>("replycount");
+            }
+        }
+
+        /// <summary>
+        /// Только для внутреннего использования
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("reservedforinternaluse")]
+        public string ReservedForInternalUse
+        {
+            get
+            {
+                return this.GetAttributeValue<string>("reservedforinternaluse");
+            }
+            set
+            {
+                this.OnPropertyChanging("ReservedForInternalUse");
+                this.SetAttributeValue("reservedforinternaluse", value);
+                this.OnPropertyChanged("ReservedForInternalUse");
+            }
+        }
+
+        /// <summary>
+        /// Запланированная длительность действия электронной почты в минутах.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("scheduleddurationminutes")]
+        public System.Nullable<int> ScheduledDurationMinutes
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<int>>("scheduleddurationminutes");
+            }
+            set
+            {
+                this.OnPropertyChanging("ScheduledDurationMinutes");
+                this.SetAttributeValue("scheduleddurationminutes", value);
+                this.OnPropertyChanged("ScheduledDurationMinutes");
+            }
+        }
+
+        /// <summary>
+        /// Введите ожидаемые дату и время выполнения действия, уточняющие время отправки сообщения электронной почты в будущем.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("scheduledend")]
+        public System.Nullable<System.DateTime> ScheduledEnd
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.DateTime>>("scheduledend");
+            }
+            set
+            {
+                this.OnPropertyChanging("ScheduledEnd");
+                this.SetAttributeValue("scheduledend", value);
+                this.OnPropertyChanged("ScheduledEnd");
+            }
+        }
+
+        /// <summary>
+        /// Введите ожидаемые дату и время начала действия, уточняющие предположительное время начала действия сообщения электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("scheduledstart")]
+        public System.Nullable<System.DateTime> ScheduledStart
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.DateTime>>("scheduledstart");
+            }
+            set
+            {
+                this.OnPropertyChanging("ScheduledStart");
+                this.SetAttributeValue("scheduledstart", value);
+                this.OnPropertyChanged("ScheduledStart");
+            }
+        }
+
+        /// <summary>
+        /// Отправитель электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("sender")]
+        public string Sender
+        {
+            get
+            {
+                return this.GetAttributeValue<string>("sender");
+            }
+            set
+            {
+                this.OnPropertyChanging("Sender");
+                this.SetAttributeValue("sender", value);
+                this.OnPropertyChanged("Sender");
+            }
+        }
+
+        /// <summary>
+        /// Выберите почтовый ящик, связанный с отправителем сообщения электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("sendermailboxid")]
+        public Microsoft.Xrm.Sdk.EntityReference SenderMailboxId
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("sendermailboxid");
+            }
+        }
+
+        /// <summary>
+        /// Показывает головную организацию отправителя сообщения электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("sendersaccount")]
+        public Microsoft.Xrm.Sdk.EntityReference SendersAccount
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("sendersaccount");
+            }
+        }
+
+        /// <summary>
+        /// Показывает дату и время отправки сообщения электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("senton")]
+        public System.Nullable<System.DateTime> SentOn
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.DateTime>>("senton");
+            }
+        }
+
+        /// <summary>
+        /// Уникальный идентификатор связанного сервиса.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("serviceid")]
+        public Microsoft.Xrm.Sdk.EntityReference ServiceId
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("serviceid");
+            }
+            set
+            {
+                this.OnPropertyChanging("ServiceId");
+                this.SetAttributeValue("serviceid", value);
+                this.OnPropertyChanged("ServiceId");
+            }
+        }
+
+        /// <summary>
+        /// Выберите соглашение об уровнях обслуживания (SLA), которое нужно применить к этой записи электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("slaid")]
+        public Microsoft.Xrm.Sdk.EntityReference SLAId
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("slaid");
+            }
+            set
+            {
+                this.OnPropertyChanging("SLAId");
+                this.SetAttributeValue("slaid", value);
+                this.OnPropertyChanged("SLAId");
+            }
+        }
+
+        /// <summary>
+        /// Последнее SLA, примененное к этой электронной почте. Это поле предназначено только для внутреннего использования.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("slainvokedid")]
+        public Microsoft.Xrm.Sdk.EntityReference SLAInvokedId
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("slainvokedid");
+            }
+        }
+
+        /// <summary>
+        /// Показывает дату и время, по которым сортируются действия.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("sortdate")]
+        public System.Nullable<System.DateTime> SortDate
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.DateTime>>("sortdate");
+            }
+            set
+            {
+                this.OnPropertyChanging("SortDate");
+                this.SetAttributeValue("sortdate", value);
+                this.OnPropertyChanged("SortDate");
+            }
+        }
+
+        /// <summary>
+        /// Показывает идентификатор стадии.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("stageid")]
+        public System.Nullable<System.Guid> StageId
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<System.Guid>>("stageid");
+            }
+            set
+            {
+                this.OnPropertyChanging("StageId");
+                this.SetAttributeValue("stageid", value);
+                this.OnPropertyChanged("StageId");
+            }
+        }
+
+        /// <summary>
+        /// Указывает, является ли сообщение электронной почты открытым, выполненным или отмененным. Выполненные и отмененные сообщения электронной почты доступны только для чтения, их невозможно изменять.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("statecode")]
+        public Microsoft.Xrm.Sdk.OptionSetValue StateCode
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.OptionSetValue>("statecode");
+            }
+            set
+            {
+                this.OnPropertyChanging("StateCode");
+                this.SetAttributeValue("statecode", value);
+                this.OnPropertyChanged("StateCode");
+            }
+        }
+
+        /// <summary>
+        /// Выберите состояние сообщения электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("statuscode")]
+        public Microsoft.Xrm.Sdk.OptionSetValue StatusCode
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.OptionSetValue>("statuscode");
+            }
+            set
+            {
+                this.OnPropertyChanging("StatusCode");
+                this.SetAttributeValue("statuscode", value);
+                this.OnPropertyChanged("StatusCode");
+            }
+        }
+
+        /// <summary>
+        /// Введите подкатегорию, определяющую тип сообщения электронной почты и связывающую действие с конкретным продуктом, регионом продаж, бизнес-группой или другой функцией.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("subcategory")]
+        public string Subcategory
+        {
+            get
+            {
+                return this.GetAttributeValue<string>("subcategory");
+            }
+            set
+            {
+                this.OnPropertyChanging("Subcategory");
+                this.SetAttributeValue("subcategory", value);
+                this.OnPropertyChanged("Subcategory");
+            }
+        }
+
+        /// <summary>
+        /// Type a short description about the objective or primary topic of the email.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("subject")]
+        public string Subject
+        {
+            get
+            {
+                return this.GetAttributeValue<string>("subject");
+            }
+            set
+            {
+                this.OnPropertyChanging("Subject");
+                this.SetAttributeValue("subject", value);
+                this.OnPropertyChanged("Subject");
+            }
+        }
+
+        /// <summary>
+        /// Показывает учетную запись в Microsoft Office Outlook пользователя, который отправил сообщение электронной почты в Microsoft Dynamics 365.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("submittedby")]
+        public string SubmittedBy
+        {
+            get
+            {
+                return this.GetAttributeValue<string>("submittedby");
+            }
+            set
+            {
+                this.OnPropertyChanging("SubmittedBy");
+                this.SetAttributeValue("submittedby", value);
+                this.OnPropertyChanged("SubmittedBy");
+            }
+        }
+
+        /// <summary>
+        /// Только для внутреннего использования. Идентификатор шаблона, используемого в сообщении электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("templateid")]
+        public Microsoft.Xrm.Sdk.EntityReference TemplateId
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("templateid");
+            }
+            set
+            {
+                this.OnPropertyChanging("TemplateId");
+                this.SetAttributeValue("templateid", value);
+                this.OnPropertyChanged("TemplateId");
+            }
+        }
+
+        /// <summary>
+        /// Только для внутреннего использования.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("timezoneruleversionnumber")]
+        public System.Nullable<int> TimeZoneRuleVersionNumber
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<int>>("timezoneruleversionnumber");
+            }
+            set
+            {
+                this.OnPropertyChanging("TimeZoneRuleVersionNumber");
+                this.SetAttributeValue("timezoneruleversionnumber", value);
+                this.OnPropertyChanged("TimeZoneRuleVersionNumber");
+            }
+        }
+
+        /// <summary>
+        /// Введите организацию, контакт, интерес, очередь или пользователей в качестве получателей сообщения электронной почты.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("to")]
+        public System.Collections.Generic.IEnumerable<D365Extensions.Tests.Entities.ActivityParty> To
+        {
+            get
+            {
+                Microsoft.Xrm.Sdk.EntityCollection collection = this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityCollection>("to");
+                if (((collection != null)
+                            && (collection.Entities != null)))
+                {
+                    return System.Linq.Enumerable.Cast<D365Extensions.Tests.Entities.ActivityParty>(collection.Entities);
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                this.OnPropertyChanging("To");
+                if ((value == null))
+                {
+                    this.SetAttributeValue("to", value);
+                }
+                else
+                {
+                    this.SetAttributeValue("to", new Microsoft.Xrm.Sdk.EntityCollection(new System.Collections.Generic.List<Microsoft.Xrm.Sdk.Entity>(value)));
+                }
+                this.OnPropertyChanged("To");
+            }
+        }
+
+        /// <summary>
+        /// Показывает адреса электронной почты получателей.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("torecipients")]
+        public string ToRecipients
+        {
+            get
+            {
+                return this.GetAttributeValue<string>("torecipients");
+            }
+            set
+            {
+                this.OnPropertyChanging("ToRecipients");
+                this.SetAttributeValue("torecipients", value);
+                this.OnPropertyChanged("ToRecipients");
+            }
+        }
+
+        /// <summary>
+        /// Показывает токен для отслеживания, назначенный сообщению электронной почты, который позволяет автоматически отслеживать ответы в Microsoft Dynamics 365.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("trackingtoken")]
+        public string TrackingToken
+        {
+            get
+            {
+                return this.GetAttributeValue<string>("trackingtoken");
+            }
+            set
+            {
+                this.OnPropertyChanging("TrackingToken");
+                this.SetAttributeValue("trackingtoken", value);
+                this.OnPropertyChanged("TrackingToken");
+            }
+        }
+
+        /// <summary>
+        /// Выберите для записи локальную валюту, чтобы отчеты по бюджетам формировались в правильной валюте.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("transactioncurrencyid")]
+        public Microsoft.Xrm.Sdk.EntityReference TransactionCurrencyId
+        {
+            get
+            {
+                return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("transactioncurrencyid");
+            }
+            set
+            {
+                this.OnPropertyChanging("TransactionCurrencyId");
+                this.SetAttributeValue("transactioncurrencyid", value);
+                this.OnPropertyChanged("TransactionCurrencyId");
+            }
+        }
+
+        /// <summary>
+        /// Только для внутреннего использования.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("traversedpath")]
+        public string TraversedPath
+        {
+            get
+            {
+                return this.GetAttributeValue<string>("traversedpath");
+            }
+            set
+            {
+                this.OnPropertyChanging("TraversedPath");
+                this.SetAttributeValue("traversedpath", value);
+                this.OnPropertyChanged("TraversedPath");
+            }
+        }
+
+        /// <summary>
+        /// Код часового пояса, использовавшийся при создании записи.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("utcconversiontimezonecode")]
+        public System.Nullable<int> UTCConversionTimeZoneCode
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<int>>("utcconversiontimezonecode");
+            }
+            set
+            {
+                this.OnPropertyChanging("UTCConversionTimeZoneCode");
+                this.SetAttributeValue("utcconversiontimezonecode", value);
+                this.OnPropertyChanged("UTCConversionTimeZoneCode");
+            }
+        }
+
+        /// <summary>
+        /// Номер версии электронного сообщения.
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("versionnumber")]
+        public System.Nullable<long> VersionNumber
+        {
+            get
+            {
+                return this.GetAttributeValue<System.Nullable<long>>("versionnumber");
+            }
+        }
+
+        /// <summary>
+        /// 1:N email_activity_parties
+        /// </summary>
+        [Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("email_activity_parties")]
+        public System.Collections.Generic.IEnumerable<D365Extensions.Tests.Entities.ActivityParty> email_activity_parties
+        {
+            get
+            {
+                return this.GetRelatedEntities<D365Extensions.Tests.Entities.ActivityParty>("email_activity_parties", null);
+            }
+            set
+            {
+                this.OnPropertyChanging("email_activity_parties");
+                this.SetRelatedEntities<D365Extensions.Tests.Entities.ActivityParty>("email_activity_parties", null, value);
+                this.OnPropertyChanged("email_activity_parties");
+            }
+        }
+
+        /// <summary>
+        /// 1:N email_email_CorrelatedActivityId
+        /// </summary>
+        [Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("email_email_CorrelatedActivityId", Microsoft.Xrm.Sdk.EntityRole.Referenced)]
+        public System.Collections.Generic.IEnumerable<D365Extensions.Tests.Entities.Email> Referencedemail_email_CorrelatedActivityId
+        {
+            get
+            {
+                return this.GetRelatedEntities<D365Extensions.Tests.Entities.Email>("email_email_CorrelatedActivityId", Microsoft.Xrm.Sdk.EntityRole.Referenced);
+            }
+            set
+            {
+                this.OnPropertyChanging("Referencedemail_email_CorrelatedActivityId");
+                this.SetRelatedEntities<D365Extensions.Tests.Entities.Email>("email_email_CorrelatedActivityId", Microsoft.Xrm.Sdk.EntityRole.Referenced, value);
+                this.OnPropertyChanged("Referencedemail_email_CorrelatedActivityId");
+            }
+        }
+
+        /// <summary>
+        /// 1:N email_email_parentactivityid
+        /// </summary>
+        [Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("email_email_parentactivityid", Microsoft.Xrm.Sdk.EntityRole.Referenced)]
+        public System.Collections.Generic.IEnumerable<D365Extensions.Tests.Entities.Email> Referencedemail_email_parentactivityid
+        {
+            get
+            {
+                return this.GetRelatedEntities<D365Extensions.Tests.Entities.Email>("email_email_parentactivityid", Microsoft.Xrm.Sdk.EntityRole.Referenced);
+            }
+            set
+            {
+                this.OnPropertyChanging("Referencedemail_email_parentactivityid");
+                this.SetRelatedEntities<D365Extensions.Tests.Entities.Email>("email_email_parentactivityid", Microsoft.Xrm.Sdk.EntityRole.Referenced, value);
+                this.OnPropertyChanged("Referencedemail_email_parentactivityid");
+            }
+        }
+
+        /// <summary>
+        /// N:1 Account_Email_EmailSender
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("emailsender")]
+        [Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("Account_Email_EmailSender")]
+        public D365Extensions.Tests.Entities.Account Account_Email_EmailSender
+        {
+            get
+            {
+                return this.GetRelatedEntity<D365Extensions.Tests.Entities.Account>("Account_Email_EmailSender", null);
+            }
+        }
+
+        /// <summary>
+        /// N:1 Account_Email_SendersAccount
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("sendersaccount")]
+        [Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("Account_Email_SendersAccount")]
+        public D365Extensions.Tests.Entities.Account Account_Email_SendersAccount
+        {
+            get
+            {
+                return this.GetRelatedEntity<D365Extensions.Tests.Entities.Account>("Account_Email_SendersAccount", null);
+            }
+        }
+
+        /// <summary>
+        /// N:1 Account_Emails
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("regardingobjectid")]
+        [Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("Account_Emails")]
+        public D365Extensions.Tests.Entities.Account Account_Emails
+        {
+            get
+            {
+                return this.GetRelatedEntity<D365Extensions.Tests.Entities.Account>("Account_Emails", null);
+            }
+            set
+            {
+                this.OnPropertyChanging("Account_Emails");
+                this.SetRelatedEntity<D365Extensions.Tests.Entities.Account>("Account_Emails", null, value);
+                this.OnPropertyChanged("Account_Emails");
+            }
+        }
+
+        /// <summary>
+        /// N:1 email_email_CorrelatedActivityId
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("correlatedactivityid")]
+        [Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("email_email_CorrelatedActivityId", Microsoft.Xrm.Sdk.EntityRole.Referencing)]
+        public D365Extensions.Tests.Entities.Email Referencingemail_email_CorrelatedActivityId
+        {
+            get
+            {
+                return this.GetRelatedEntity<D365Extensions.Tests.Entities.Email>("email_email_CorrelatedActivityId", Microsoft.Xrm.Sdk.EntityRole.Referencing);
+            }
+            set
+            {
+                this.OnPropertyChanging("Referencingemail_email_CorrelatedActivityId");
+                this.SetRelatedEntity<D365Extensions.Tests.Entities.Email>("email_email_CorrelatedActivityId", Microsoft.Xrm.Sdk.EntityRole.Referencing, value);
+                this.OnPropertyChanged("Referencingemail_email_CorrelatedActivityId");
+            }
+        }
+
+        /// <summary>
+        /// N:1 email_email_parentactivityid
+        /// </summary>
+        [Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("parentactivityid")]
+        [Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("email_email_parentactivityid", Microsoft.Xrm.Sdk.EntityRole.Referencing)]
+        public D365Extensions.Tests.Entities.Email Referencingemail_email_parentactivityid
+        {
+            get
+            {
+                return this.GetRelatedEntity<D365Extensions.Tests.Entities.Email>("email_email_parentactivityid", Microsoft.Xrm.Sdk.EntityRole.Referencing);
+            }
+            set
+            {
+                this.OnPropertyChanging("Referencingemail_email_parentactivityid");
+                this.SetRelatedEntity<D365Extensions.Tests.Entities.Email>("email_email_parentactivityid", Microsoft.Xrm.Sdk.EntityRole.Referencing, value);
+                this.OnPropertyChanged("Referencingemail_email_parentactivityid");
+            }
+        } 
+    }
+
+    /// <summary>
     /// Represents a source of entities bound to a CRM service. It tracks and manages changes made to the retrieved entities.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("CrmSvcUtil", "9.1.0.28")]

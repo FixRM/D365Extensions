@@ -51,12 +51,20 @@ namespace D365Extensions
             }
         }
 
-        internal const string InvalidCollectionMessage = "This method supports only ActivityParty collections";
+        internal const string InvalidPartyCollectionMessage = "This method supports only ActivityParty collections";
 
         internal static void IsActivityPartyCollection(EntityCollection collection)
         {
             if (collection.EntityName != "activityparty")
-                throw new ArgumentException(InvalidCollectionMessage);
+                throw new ArgumentException(InvalidPartyCollectionMessage);
+        }
+
+        internal const string InvalidPartyMessage = "T is not ActivityParty";
+
+        internal static void IsActivityParty<T>() where T : Entity
+        {
+            if (LogicalName.GetName<T>() != "activityparty")
+                throw new ArgumentException(InvalidPartyMessage);
         }
 
         internal const string InvalidRelationshipExpressionMessage = "Invalid relationship property expression '{0}'. Property type must be 'Entity' or 'IEnumerable<Entity>' or derived types";

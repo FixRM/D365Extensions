@@ -344,6 +344,39 @@ namespace Microsoft.Xrm.Sdk
             }
         }
 
+        public static T ToActivityParty<T>(this Entity entity) where T : Entity, new()
+        {
+            CheckParam.IsActivityParty<T>();
+
+            return new T
+            {
+                ["partyid"] = entity.ToEntityReference(),
+            };
+        }
+
+        public static IEnumerable<T> ToActivityParties<T>(this Entity entity) where T : Entity, new()
+        {
+            yield return entity.ToActivityParty<T>();
+        }
+
+        public static Entity ToActivityParty(this Entity entity)
+        {
+            return new Entity()
+            {
+                LogicalName = "activityparty",
+                ["partyid"] = entity.ToEntityReference()
+            };
+        }
+
+        public static EntityCollection ToActivityParties(this Entity entity)
+        {
+            return new EntityCollection
+            {
+                EntityName = "activityparty",
+                Entities = { entity.ToActivityParty() }
+            };
+        }
+
         internal static bool AreEqual(object sValue, object tValue)
         {
             if (tValue == null && sValue == null)

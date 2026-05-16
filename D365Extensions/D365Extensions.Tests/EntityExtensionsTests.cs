@@ -1206,5 +1206,89 @@ namespace D365Extensions.Tests
             Assert.AreNotEqual(expectedReference, actualReferenceParentType);
             Assert.AreNotEqual(expectedReferenceOfBaseType, actualReferenceConverted);
         }
+
+        [TestMethod()]
+        public void ToActivityPartyTest()
+        {
+            //Setup
+            var account = new Account()
+            {
+                Id = Guid.NewGuid(),
+            };
+
+            //Act
+            Entity party = account.ToActivityParty();
+
+            //Assert
+            Assert.AreEqual(account.ToEntityReference(), party["partyid"]);
+        }
+
+        [TestMethod()]
+        public void ToActivityPartyGenericTest()
+        {
+            //Setup
+            var account = new Account()
+            {
+                Id = Guid.NewGuid(),
+            };
+
+            //Act
+            ActivityParty party = account.ToActivityParty<ActivityParty>();
+
+            //Assert
+            Assert.AreEqual(account.ToEntityReference(), party.PartyId);
+        }
+
+        [TestMethod()]
+        public void ToActivityPartyWrongTypeTest()
+        {
+            //Setup
+            var account = new Account()
+            {
+                Id = Guid.NewGuid(),
+            };
+
+            //Act
+            var error = Assert.ThrowsException<ArgumentException>(()=> account.ToActivityParty<Task>());
+
+            //Assert
+            Assert.AreEqual(CheckParam.InvalidPartyMessage, error.Message);
+        }
+
+        [TestMethod()]
+        public void ToActivityPartiesTest()
+        {
+            //Setup
+            var account = new Account()
+            {
+                Id = Guid.NewGuid(),
+            };
+
+            //Act
+            var parties = account.ToActivityParties();
+
+            //Assert
+            Assert.AreEqual(ActivityParty.EntityLogicalName, parties.EntityName);
+            Assert.AreEqual(account.ToEntityReference(), parties.Entities[0]["partyid"]);
+        }
+
+        [TestMethod()]
+        public void ToActivityPartiesGenericTest()
+        {
+            //Setup
+            var account = new Account()
+            {
+                Id = Guid.NewGuid(),
+            };
+
+            //Act
+            var email = new Email()
+            {
+                To = account.ToActivityParties<ActivityParty>(),
+            };
+
+            //Assert
+            Assert.AreEqual(account.ToEntityReference(), email.To.Single().PartyId);
+        }
     }
 }
