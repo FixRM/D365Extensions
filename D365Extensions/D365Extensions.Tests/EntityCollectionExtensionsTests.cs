@@ -47,7 +47,7 @@ namespace D365Extensions.Tests
             collection.EntityName = Account.EntityLogicalName;
 
             var error = Assert.ThrowsException<ArgumentException>(()=> collection.ContainsAddress("any"));
-            Assert.AreEqual(CheckParam.InvalidCollectionMessage, error.Message);
+            Assert.AreEqual(CheckParam.InvalidPartyCollectionMessage, error.Message);
         }
 
         [TestMethod()]
@@ -89,7 +89,7 @@ namespace D365Extensions.Tests
             collection.EntityName = Account.EntityLogicalName;
 
             var error = Assert.ThrowsException<ArgumentException>(() => collection.GetPartiesInDomain("any"));
-            Assert.AreEqual(CheckParam.InvalidCollectionMessage, error.Message);
+            Assert.AreEqual(CheckParam.InvalidPartyCollectionMessage, error.Message);
         }
 
         [TestMethod()]
@@ -131,7 +131,7 @@ namespace D365Extensions.Tests
             collection.EntityName = Account.EntityLogicalName;
 
             var error = Assert.ThrowsException<ArgumentException>(() => collection.GetPartiesNotInDomain("any"));
-            Assert.AreEqual(CheckParam.InvalidCollectionMessage, error.Message);
+            Assert.AreEqual(CheckParam.InvalidPartyCollectionMessage, error.Message);
         }
     }
 }
