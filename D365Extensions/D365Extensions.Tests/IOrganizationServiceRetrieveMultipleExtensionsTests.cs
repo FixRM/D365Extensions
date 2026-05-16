@@ -384,5 +384,117 @@ namespace D365Extensions.Tests
             // Assert
             Assert.AreEqual(-2146233079, error.HResult);
         }
+
+        [TestMethod()]
+        public void RetrieveFirstTest()
+        {
+            // Setup
+            Entity entity1 = new Entity()
+            {
+                Id = Guid.NewGuid(),
+                LogicalName = "contact"
+            };
+
+            Entity entity2 = new Entity()
+            {
+                Id = Guid.NewGuid(),
+                LogicalName = "contact"
+            };
+
+            var context = new XrmFakedContext();
+            context.Initialize([entity1, entity2]);
+
+            var service = context.GetOrganizationService();
+
+            /// all records
+            var query = new QueryExpression(entity1.LogicalName);
+
+            // Act
+            Entity result = service.RetrieveFirst(query);
+
+            // Assert
+            Assert.AreEqual(entity1.Id, result.Id);
+        }
+
+        [TestMethod()]
+        public void RetrieveFirstTTest()
+        {
+            // Setup
+            Entity entity1 = new Entity()
+            {
+                Id = Guid.NewGuid(),
+                LogicalName = "account"
+            };
+
+            Entity entity2 = new Entity()
+            {
+                Id = Guid.NewGuid(),
+                LogicalName = "account"
+            };
+
+            var context = new XrmFakedContext();
+            context.Initialize([entity1, entity2]);
+
+            var service = context.GetOrganizationService();
+
+            /// all records
+            var query = new QueryExpression(entity1.LogicalName);
+
+            // Act
+            var result = service.RetrieveFirst<Account>(query);
+
+            // Assert
+            Assert.AreEqual(entity1.Id, result.Id);
+        }
+
+        [TestMethod()]
+        public void RetrieveFirstShouldThrowTest()
+        {
+            // Setup
+            var context = new XrmFakedContext();
+            var service = context.GetOrganizationService();
+
+            /// all records
+            var query = new QueryExpression(Account.EntityLogicalName);
+
+            // Act
+            var error = Assert.ThrowsException<InvalidOperationException>(() => service.RetrieveFirst(query));
+
+            // Assert
+            Assert.AreEqual(-2146233079, error.HResult);
+        }
+
+        [TestMethod()]
+        public void RetrieveFirstOrDefaultTest()
+        {
+            // Setup
+            var context = new XrmFakedContext();
+            var service = context.GetOrganizationService();
+
+            /// all records
+            var query = new QueryExpression(Account.EntityLogicalName);
+
+            // Act
+            Entity result = service.RetrieveSingleOrDefault(query);
+
+            // Assert
+            Assert.IsNull(result);
+        }
+
+        public void RetrieveFirstOrDefaultTTest()
+        {
+            // Setup
+            var context = new XrmFakedContext();
+            var service = context.GetOrganizationService();
+
+            /// all records
+            var query = new QueryExpression(Account.EntityLogicalName);
+
+            // Act
+            var result = service.RetrieveSingleOrDefault<Account>(query);
+
+            // Assert
+            Assert.IsNull(result);
+        }
     }
 }

@@ -186,5 +186,59 @@ namespace Microsoft.Xrm.Sdk
         {
             return service.RetrieveSingleOrDefault(query)?.ToEntitySmart<T>();
         }
+
+        /// <summary>
+        /// Retrieves first query result as Entity or throws InvalidOperationException 
+        /// if query returns nothing
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns>Entity</returns>
+        /// <exception cref="InvalidOperationException"/>
+        public static Entity RetrieveFirst(this IOrganizationService service, QueryBase query)
+        {
+            query.SetTopCount(1);
+
+            var results = service.RetrieveMultiple(query);
+
+            return results.Entities.First();
+        }
+
+        /// <summary>
+        /// Retrieves first query result as as strongly typed entity object or throws
+        /// InvalidOperationException if query returns nothing
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns>Strongly typed entity object</returns>
+        /// <exception cref="InvalidOperationException"/>
+
+        public static T RetrieveFirst<T>(this IOrganizationService service, QueryBase query) where T : Entity
+        {
+            return service.RetrieveFirst(query).ToEntitySmart<T>();
+        }
+
+        /// <summary>
+        /// Retrieves first query result as Entity or null if query did not return results
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns>Entity</returns>
+        public static Entity RetrieveFirstOrDefault(this IOrganizationService service, QueryBase query)
+        {
+            query.SetTopCount(1);
+
+            var results = service.RetrieveMultiple(query);
+
+            return results.Entities.FirstOrDefault();
+        }
+
+        /// <summary>
+        /// Retrieves first query result as strongly typed entity object or null if query did not return results
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns>Strongly typed entity object</returns>
+
+        public static T RetrieveFirstOrDefault<T>(this IOrganizationService service, QueryBase query) where T : Entity
+        {
+            return service.RetrieveFirstOrDefault(query)?.ToEntitySmart<T>();
+        }
     }
 }
