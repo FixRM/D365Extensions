@@ -2,6 +2,7 @@
 using FakeItEasy;
 using FakeXrmEasy;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Microsoft.Xrm.Sdk;
 using Microsoft.Xrm.Sdk.Messages;
 using System;
 using System.Collections.Generic;
@@ -9,7 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Microsoft.Xrm.Sdk.Tests
+namespace D365Extensions.Tests
 {
     [TestClass()]
     public class IOrganizationServiceCreateExtensionsTests
