@@ -377,6 +377,14 @@ namespace Microsoft.Xrm.Sdk
             };
         }
 
+        /// <summary>
+        /// Returns true if AttributeCollection contains attributes other than primary key
+        /// </summary>
+        public static bool ContainsData(this Entity entity)
+        {
+            return entity.Attributes.ContainsData();
+        }
+
         internal static bool AreEqual(object sValue, object tValue)
         {
             if (tValue == null && sValue == null)
