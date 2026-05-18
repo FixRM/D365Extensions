@@ -344,6 +344,9 @@ namespace Microsoft.Xrm.Sdk
             }
         }
 
+        /// <summary>
+        /// Gets ActivityParty assosiated with entity
+        /// </summary>
         public static T ToActivityParty<T>(this Entity entity) where T : Entity, new()
         {
             CheckParam.IsActivityParty<T>();
@@ -354,11 +357,17 @@ namespace Microsoft.Xrm.Sdk
             };
         }
 
+        /// <summary>
+        /// Gets ActivityParty enumeration assosiated with entity
+        /// </summary>
         public static IEnumerable<T> ToActivityParties<T>(this Entity entity) where T : Entity, new()
         {
             yield return entity.ToActivityParty<T>();
         }
 
+        /// <summary>
+        /// Gets ActivityParty assosiated with entity
+        /// </summary>
         public static Entity ToActivityParty(this Entity entity)
         {
             return new Entity()
@@ -368,6 +377,9 @@ namespace Microsoft.Xrm.Sdk
             };
         }
 
+        /// <summary>
+        /// Gets ActivityParty collection assosiated with entity
+        /// </summary>
         public static EntityCollection ToActivityParties(this Entity entity)
         {
             return new EntityCollection
