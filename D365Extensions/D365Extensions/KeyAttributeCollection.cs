@@ -26,5 +26,15 @@ namespace Microsoft.Xrm.Sdk
 
             return keys;
         }
+
+        public KeyAttributeCollection() : base()
+        {
+
+        }
+
+        public KeyAttributeCollection(Expression<Func<T, object>> key, object value) : base()
+        {
+            base.Add(key, value);
+        }
     }
 }

@@ -32,5 +32,23 @@ namespace D365Extensions.Tests
             Assert.AreEqual(expectedKey, kv.Key);
             Assert.AreEqual(expectedValue, kv.Value);
         }
+
+        [TestMethod()]
+        public void KeyAttributeCollectionConstructorTest()
+        {
+            // Setup
+            var expectedKey = "name";
+            var expectedValue = "FixRM";
+
+            var keys = new KeyAttributeCollection<Account>(a => a.Name, expectedValue);
+
+            // Act
+            KeyAttributeCollection actualKeys = keys;
+            var kv = actualKeys.Single();
+
+            // Assert
+            Assert.AreEqual(expectedKey, kv.Key);
+            Assert.AreEqual(expectedValue, kv.Value);
+        }
     }
 }
