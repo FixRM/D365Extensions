@@ -321,7 +321,10 @@ namespace Microsoft.Xrm.Sdk
                 object tValue = target.GetAttributeValue<object>(key);
                 object sValue = source[key];
 
-                if (removeUnchanged && !target.Id.Equals(tValue) && AreEqual(sValue, tValue))
+                //we should skip primary attribute
+                if (target.Id.Equals(tValue)) continue;
+ 
+                if (removeUnchanged && AreEqual(sValue, tValue))
                 {
                     target.Attributes.Remove(key);
                 }
