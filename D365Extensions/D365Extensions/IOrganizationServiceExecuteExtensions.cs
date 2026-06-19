@@ -39,6 +39,23 @@ namespace Microsoft.Xrm.Sdk
         }
 
         /// <summary>
+        /// A shortcut for Upsert message. There is much more messages to create shortcut for, but this one is only useful for daily CRUD operations
+        /// </summary>
+        public static EntityReference Upsert(this IOrganizationService service, Entity entity, out bool isCreated)
+        {
+            CheckParam.CheckForNull(entity, nameof(entity));
+
+            UpsertResponse response = service.Execute<UpsertResponse>(new UpsertRequest()
+            {
+                Target = entity
+            });
+
+            isCreated = response.RecordCreated;
+
+            return response.Target;
+        }
+
+        /// <summary>
         /// Execute batch of requests using ExecuteMultipleRequest while taking care of batch size
         /// 
         /// NEVER use this extension as well as ExecuteMultipleRequest itself in Plugin code
