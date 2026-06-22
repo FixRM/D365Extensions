@@ -397,7 +397,7 @@ namespace Microsoft.Xrm.Sdk
         /// </summary>
         public static bool ContainsData(this Entity entity)
         {
-            return entity.Attributes.ContainsData();
+            return entity.Attributes.Any(a=> !entity.Id.Equals(a.Value));
         }
 
         internal static bool AreEqual(object sValue, object tValue)

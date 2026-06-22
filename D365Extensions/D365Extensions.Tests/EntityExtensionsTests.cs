@@ -1311,4 +1311,19 @@ public class EntityExtensionsTests
         //Assert
         Assert.AreEqual(account.ToEntityReference(), email.To.Single().PartyId);
     }
+
+    [TestMethod()]
+    public void ContainsDataTest()
+    {
+        //Setup
+        var entity = new Account()
+        {
+            Id = Guid.NewGuid()
+        };
+
+        //Act
+        var containsData = entity.ContainsData();
+
+        Assert.IsFalse(containsData);
+    }
 }
