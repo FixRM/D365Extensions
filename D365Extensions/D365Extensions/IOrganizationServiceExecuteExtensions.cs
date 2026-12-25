@@ -105,8 +105,7 @@ namespace Microsoft.Xrm.Sdk
         //  error occurs and if responses for each message request processed are to be returned</param>
         /// <param name="batchSize">The number of requests to be sent in each ExecuteMultipleRequest.</param>
         /// <param name="callback">Optional function to be called for each ExecuteMultipleResponse</param>
-        /// <returns></returns>
-        [Obsolete("This method will be deleted in the next major release")]
+        /// <returns>Request and response pair</returns>
         public static IEnumerable<ExecuteMultipleOperationResponse> Execute(this IOrganizationService service,
             IEnumerable<OrganizationRequest> requests,
             int batchSize = 100,
