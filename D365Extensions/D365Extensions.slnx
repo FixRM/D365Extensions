@@ -1,5 +1,4 @@
 <Solution>
-  <Project Path="D365Extensions.Benchmark/D365Extensions.Benchmark.csproj" />
   <Project Path="D365Extensions.Tests/D365Extensions.Tests.csproj" />
   <Project Path="D365Extensions/D365Extensions.csproj" />
 </Solution>
