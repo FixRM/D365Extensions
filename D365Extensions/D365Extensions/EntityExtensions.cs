@@ -348,7 +348,7 @@ namespace Microsoft.Xrm.Sdk
         }
 
         /// <summary>
-        /// Gets ActivityParty assosiated with entity
+        /// Gets ActivityParty associated with entity
         /// </summary>
         public static T ToActivityParty<T>(this Entity entity) where T : Entity, new()
         {
@@ -361,7 +361,7 @@ namespace Microsoft.Xrm.Sdk
         }
 
         /// <summary>
-        /// Gets ActivityParty enumeration assosiated with entity
+        /// Gets ActivityParty enumeration associated with entity
         /// </summary>
         public static IEnumerable<T> ToActivityParties<T>(this Entity entity) where T : Entity, new()
         {
@@ -369,7 +369,7 @@ namespace Microsoft.Xrm.Sdk
         }
 
         /// <summary>
-        /// Gets ActivityParty assosiated with entity
+        /// Gets ActivityParty associated with entity
         /// </summary>
         public static Entity ToActivityParty(this Entity entity)
         {
@@ -381,7 +381,7 @@ namespace Microsoft.Xrm.Sdk
         }
 
         /// <summary>
-        /// Gets ActivityParty collection assosiated with entity
+        /// Gets ActivityParty collection associated with entity
         /// </summary>
         public static EntityCollection ToActivityParties(this Entity entity)
         {
