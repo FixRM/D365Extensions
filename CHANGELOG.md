@@ -1,4 +1,6 @@
 # What's new
+### [2.12.1](https://github.com/FixRM/D365Extensions/compare/v2.12.0...v2.12.1) (2026-12-28)
+
 ## [2.12.0](https://github.com/FixRM/D365Extensions/compare/v2.11.0...v2.12.0) (2026-12-28)
 
 
