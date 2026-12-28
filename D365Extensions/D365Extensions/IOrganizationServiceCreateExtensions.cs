@@ -13,18 +13,19 @@ namespace Microsoft.Xrm.Sdk
         /// Create method override. Accept CreateRequest
         /// </summary>
         /// <param name="request">Request to execute</param>
-        public static void Create(this IOrganizationService service, CreateRequest request)
+        public static Guid Create(this IOrganizationService service, CreateRequest request)
         {
             CheckParam.CheckForNull(request, nameof(request));
 
-            service.Execute(request);
+            var response = service.Execute<CreateResponse>(request);
+            return response.id;
         }
 
         /// <summary>
-        /// Create method override. Accept CreateRequest
+        /// Create method override. Accept SuppressDuplicateDetection option
         /// </summary>
         /// <param name="request">Request to execute</param>
-        public static void Create(this IOrganizationService service, Entity target, bool suppressDuplicateDetection)
+        public static Guid Create(this IOrganizationService service, Entity target, bool suppressDuplicateDetection)
         {
             CheckParam.CheckForNull(target, nameof(target));
 
@@ -34,7 +35,7 @@ namespace Microsoft.Xrm.Sdk
                 ["SuppressDuplicateDetection"] = suppressDuplicateDetection,
             };
 
-            service.Execute(request);
+            return service.Create(request);
         }
     }
 }
