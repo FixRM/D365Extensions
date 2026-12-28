@@ -1,4 +1,17 @@
 # What's new
+## [2.12.0](https://github.com/FixRM/D365Extensions/compare/v2.11.0...v2.12.0) (2026-12-28)
+
+
+### Features
+
+* add ContainsData extension method ([a1f45ec](https://github.com/FixRM/D365Extensions/commit/a1f45ec7262d4a4ac575065b9ead5834414298f5))
+* add KeyAttributeCollection<t> custom constructor ([2f16a2e](https://github.com/FixRM/D365Extensions/commit/2f16a2edab20eaf9894439140567a486e76f79cc))
+* add RetrieveFirst and RetrieveFirstOrDefault extension methods ([8efd9cf](https://github.com/FixRM/D365Extensions/commit/8efd9cfdd5601a4dd0877a56fc8e1876be0b82b8))
+* add set of extension methods to simplify working with duplicate detection ([2bf9a17](https://github.com/FixRM/D365Extensions/commit/2bf9a17ac31dca359a56ac39a3c34fee28556759))
+* add ToActivityParty and ToActivityParties extension methods ([8dbfbf4](https://github.com/FixRM/D365Extensions/commit/8dbfbf4da48db116402281b0a6d7d90b83cc32b7))
+* add ToInvalidPluginExecutionException extension method ([a4f2c0a](https://github.com/FixRM/D365Extensions/commit/a4f2c0a3e9034287608fe61c7e3e91b126ac1b6d))
+* add Upsert extension method override ([f8b9730](https://github.com/FixRM/D365Extensions/commit/f8b97300b8ac53173d794f1dd71e5eab4e63c998))
+
 ## [2.11.0](https://github.com/FixRM/D365Extensions/compare/v2.10.0...v2.11.0) (2026-03-03)
 
 
