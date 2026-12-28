@@ -19,17 +19,6 @@ trigger:
 pool:
   vmImage: 'windows-latest'
 
-steps:
-- task: NuGetToolInstaller@0
-  displayName: Use NuGet 6.14.0
-  inputs:
-    versionSpec: '6.14.0'
-
-- task: NuGetCommand@2
-  displayName: NuGet restore
-  inputs:
-    restoreSolution: '$(solution)'
-
 - task: DownloadSecureFile@1
   displayName: Download secure file
   inputs:
@@ -56,7 +45,7 @@ steps:
     solution: '$(solution)'
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
-    msbuildArgs: '/p:PackageVersion=$(semver) /p:PackageOutputPath=$(Build.ArtifactStagingDirectory)'
+    msbuildArgs: '/t:restore,build /p:PackageVersion=$(semver) /p:PackageOutputPath=$(Build.ArtifactStagingDirectory)'
 
 - task: VSTest@3
   displayName: VsTest - testAssemblies
