@@ -162,13 +162,12 @@ namespace Microsoft.Xrm.Sdk
 
         /// <summary>
         /// Retrieves single query result as Entity or null if query did not return results
-        /// or throws InvalidOperationException if query returns nothing or more than one record
         /// </summary>
         /// <param name="query"></param>
         /// <returns>Entity</returns>
         public static Entity RetrieveSingleOrDefault(this IOrganizationService service, QueryBase query)
         {
-            query.SetTopCount(2);
+            query.SetTopCount(1);
 
             var results = service.RetrieveMultiple(query);
 
@@ -176,8 +175,8 @@ namespace Microsoft.Xrm.Sdk
         }
 
         /// <summary>
-        /// Retrieves single query result as strongly typed entity object or null if query did not return results
-        /// or throws InvalidOperationException if query returns nothing or more than one record
+        /// Retrieves single query result as strongly typed entity object 
+        /// or null if query did not return results
         /// </summary>
         /// <param name="query"></param>
         /// <returns>Strongly typed entity object</returns>

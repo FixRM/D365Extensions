@@ -355,7 +355,7 @@ namespace D365Extensions.Tests
         }
 
         [TestMethod()]
-        public void RetrieveSingleOrDefaultShouldThrowTest()
+        public void RetrieveSingleOrDefaultShouldNotThrowTest()
         {
             // Setup
             Entity entity1 = new Entity()
@@ -379,10 +379,10 @@ namespace D365Extensions.Tests
             var query = new QueryExpression(entity1.LogicalName);
 
             // Act
-            var error = Assert.ThrowsException<InvalidOperationException>(()=> service.RetrieveSingleOrDefault(query));
+            var result = service.RetrieveSingleOrDefault(query);
 
             // Assert
-            Assert.AreEqual(-2146233079, error.HResult);
+            Assert.AreEqual(entity1.Id, result.Id);
         }
 
         [TestMethod()]
