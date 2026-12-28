@@ -58,7 +58,7 @@ steps:
     configuration: '$(buildConfiguration)'
     msbuildArgs: '/p:PackageVersion=$(semver) /p:PackageOutputPath=$(Build.ArtifactStagingDirectory)'
 
-- task: VSTest@2
+- task: VSTest@3
   displayName: VsTest - testAssemblies
   inputs:
     testAssemblyVer2: |
