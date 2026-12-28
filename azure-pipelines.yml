@@ -1,7 +1,7 @@
 # D365Extensions build pipeline
 variables:
   semver: 2.12.1
-  solution: '**/*.sln'
+  solution: '**/*.sln*'
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
 
