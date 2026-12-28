@@ -203,7 +203,7 @@ namespace Microsoft.Xrm.Sdk
         }
 
         /// <summary>
-        /// Retrieves first query result as as strongly typed entity object or throws
+        /// Retrieves first query result as strongly typed entity object or throws
         /// InvalidOperationException if query returns nothing
         /// </summary>
         /// <param name="query"></param>
